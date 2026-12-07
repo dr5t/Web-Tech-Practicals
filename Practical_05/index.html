@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Number to Words &amp; Text Animation</title>
+  </head>
+  <body>
+
+    <h3>Part A: Number to Words (0 - 999)</h3>
+    Enter Number: <input type="text" id="num">
+    <input type="button" value="Convert" onclick="toWords()">
+    In Words: <input type="text" id="words" readonly>
+
+    <hr>
+
+    <h3>Part B: Text Growing and Shrinking</h3>
+    <p id="msg" style="font-size: 5pt; color: red;">TEXT-GROWING</p>
+
+    <script>
+      function toWords() {
+        var val = document.getElementById("num").value.trim();
+        var out = document.getElementById("words");
+
+        if (val === "" || !/^-?\d+$/.test(val)) {
+          out.value = "not a number";
+          return;
+        }
+
+        var n = parseInt(val, 10);
+        if (n < 0 || n > 999) {
+          out.value = "out of range";
+          return;
+        }
+
+        var ones = [
+          "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine",
+          "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen",
+          "seventeen", "eighteen", "nineteen"
+        ];
+        var tens = [
+          "", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"
+        ];
+
+        if (n < 20) {
+          out.value = ones[n];
+          return;
+        }
+
+        var res = "";
+        if (n >= 100) {
+          res += ones[Math.floor(n / 100)] + " hundred";
+          n %= 100;
+          if (n > 0) res += " ";
+        }
+        if (n >= 20) {
+          res += tens[Math.floor(n / 10)] + (n % 10 ? " " + ones[n % 10] : "");
+        } else if (n > 0) {
+          res += ones[n];
+        }
+        out.value = res;
+      }
+
+      var size = 5;
+      var grow = true;
+      var p = document.getElementById("msg");
+
+      setInterval(function() {
+        size += grow ? 1 : -1;
+        p.style.fontSize = size + "pt";
+        p.style.color = grow ? "red" : "blue";
+        p.innerHTML = grow ? "TEXT-GROWING" : "TEXT-SHRINKING";
+        if (size >= 50) grow = false;
+        if (size <= 5) grow = true;
+      }, 100);
+    </script>
+
+  </body>
+</html>

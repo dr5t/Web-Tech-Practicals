@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Online Book Store</title>
+  </head>
+  <body>
+
+    <h1 id="home">AmazonBooks - Online Book Store</h1>
+    <p>
+      <a href="#home">Home</a> |
+      <a href="#login">Register / Login</a> |
+      <a href="#profile">User Profile</a> |
+      <a href="#catalog">Books Catalog</a> |
+      <a href="#cart">Shopping Cart</a> |
+      <a href="#payment">Payment</a> |
+      <a href="#confirmation">Order Confirmation</a>
+    </p>
+    <form action="#catalog">
+      <input type="text" name="search" placeholder="Search books...">
+      <input type="submit" value="Search">
+    </form>
+    <hr>
+
+    <h2>Featured Books</h2>
+    <ul>
+      <li>Web Technologies &amp; PHP - Rs. 549 <a href="#catalog">View</a></li>
+      <li>Learning PHP &amp; MySQL - Rs. 699 <a href="#catalog">View</a></li>
+      <li>JavaScript: The Good Parts - Rs. 450 <a href="#catalog">View</a></li>
+    </ul>
+    <hr>
+
+    <h2 id="login">Registration &amp; User Login</h2>
+    <table border="1" cellpadding="8">
+      <tr>
+        <td>
+          <h3>Login</h3>
+          <form action="#profile">
+            Username: <input type="text" required><br><br>
+            Password: <input type="password" required><br><br>
+            <input type="submit" value="Login">
+          </form>
+        </td>
+        <td>
+          <h3>Register</h3>
+          <form action="#profile">
+            Name: <input type="text" required><br><br>
+            Email: <input type="email" required><br><br>
+            Password: <input type="password" required><br><br>
+            <input type="submit" value="Register">
+          </form>
+        </td>
+      </tr>
+    </table>
+    <hr>
+
+    <h2 id="profile">User Profile</h2>
+    <table border="1" cellpadding="6">
+      <tr><td><b>Name</b></td><td>Aarav Sharma</td></tr>
+      <tr><td><b>User ID</b></td><td>aarav_bsit</td></tr>
+      <tr><td><b>Email</b></td><td>aarav@example.com</td></tr>
+      <tr><td><b>Address</b></td><td>Dehradun, Uttarakhand</td></tr>
+    </table>
+    <hr>
+
+    <h2 id="catalog">Books Catalog</h2>
+    <table border="1" cellpadding="6">
+      <tr><th>Book Title</th><th>Author</th><th>Price</th><th>Action</th></tr>
+      <tr>
+        <td>PHP: The Complete Reference</td>
+        <td>Steven Holzner</td>
+        <td>Rs. 549</td>
+        <td><a href="#cart">Add to Cart</a></td>
+      </tr>
+      <tr>
+        <td>Learning PHP &amp; MySQL</td>
+        <td>Robin Nixon</td>
+        <td>Rs. 699</td>
+        <td><a href="#cart">Add to Cart</a></td>
+      </tr>
+      <tr>
+        <td>JavaScript: The Good Parts</td>
+        <td>Douglas Crockford</td>
+        <td>Rs. 450</td>
+        <td><a href="#cart">Add to Cart</a></td>
+      </tr>
+    </table>
+    <hr>
+
+    <h2 id="cart">Shopping Cart</h2>
+    <table border="1" cellpadding="6">
+      <tr><th>Book</th><th>Qty</th><th>Price</th></tr>
+      <tr><td>PHP: The Complete Reference</td><td>1</td><td>Rs. 549</td></tr>
+      <tr><td>Learning PHP &amp; MySQL</td><td>1</td><td>Rs. 699</td></tr>
+      <tr><td colspan="2"><b>Total</b></td><td><b>Rs. 1248</b></td></tr>
+    </table>
+    <p><a href="#payment">Proceed to Payment</a></p>
+    <hr>
+
+    <h2 id="payment">Payment by Credit Card</h2>
+    <form action="#confirmation">
+      Cardholder Name: <input type="text" required><br><br>
+      Card Number: <input type="text" maxlength="16" required><br><br>
+      Expiry: <input type="text" placeholder="MM/YY" size="6" required>
+      CVV: <input type="password" maxlength="3" size="4" required><br><br>
+      <input type="submit" value="Pay Rs. 1248">
+    </form>
+    <hr>
+
+    <h2 id="confirmation">Order Confirmation</h2>
+    <p>
+      Thank you! Your order <b>#AMZ-1042</b> of <b>Rs. 1248</b> has been placed successfully.
+    </p>
+
+  </body>
+</html>

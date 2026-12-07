@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>CSS Background Image and Repeat</title>
+    <style>
+      body {
+        background-image: url("page-bg.png");
+        background-repeat: repeat;
+        font-family: Arial, sans-serif;
+      }
+      .box {
+        border: 1px solid black;
+        background-color: white;
+        height: 90px;
+        margin-bottom: 12px;
+        padding: 8px;
+      }
+      .repeat-all {
+        background-image: url("box-bg.png");
+        background-repeat: repeat;
+      }
+      .repeat-x {
+        background-image: url("box-bg.png");
+        background-repeat: repeat-x;
+      }
+      .repeat-y {
+        background-image: url("box-bg.png");
+        background-repeat: repeat-y;
+      }
+      .no-repeat {
+        background-image: url("box-bg.png");
+        background-repeat: no-repeat;
+      }
+    </style>
+  </head>
+  <body>
+
+    <h2>CSS Background Image &amp; background-repeat</h2>
+    <div class="box repeat-all"><b>background-repeat: repeat</b></div>
+    <div class="box repeat-x"><b>background-repeat: repeat-x</b></div>
+    <div class="box repeat-y"><b>background-repeat: repeat-y</b></div>
+    <div class="box no-repeat"><b>background-repeat: no-repeat</b></div>
+
+  </body>
+</html>

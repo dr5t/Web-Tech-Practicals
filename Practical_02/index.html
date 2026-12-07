@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Form Validation</title>
+  </head>
+  <body>
+
+    <h2>User Registration Form</h2>
+    <form onsubmit="return validateForm()">
+      <table>
+        <tr>
+          <td>First Name:</td>
+          <td>
+            <input type="text" id="fname">
+            <span id="err_fname" style="color:red;"></span>
+          </td>
+        </tr>
+        <tr>
+          <td>Last Name:</td>
+          <td>
+            <input type="text" id="lname">
+            <span id="err_lname" style="color:red;"></span>
+          </td>
+        </tr>
+        <tr>
+          <td>Email:</td>
+          <td>
+            <input type="text" id="email">
+            <span id="err_email" style="color:red;"></span>
+          </td>
+        </tr>
+        <tr>
+          <td>User ID:</td>
+          <td>
+            <input type="text" id="userid">
+            <span id="err_userid" style="color:red;"></span>
+          </td>
+        </tr>
+        <tr>
+          <td>Password:</td>
+          <td>
+            <input type="password" id="password">
+            <span id="err_password" style="color:red;"></span>
+          </td>
+        </tr>
+        <tr>
+          <td>Confirm Password:</td>
+          <td>
+            <input type="password" id="cpassword">
+            <span id="err_cpassword" style="color:red;"></span>
+          </td>
+        </tr>
+        <tr>
+          <td></td>
+          <td><input type="submit" value="Submit"></td>
+        </tr>
+      </table>
+    </form>
+    <p id="result"></p>
+
+    <script>
+      function validateForm() {
+        var fname = document.getElementById("fname").value.trim();
+        var lname = document.getElementById("lname").value.trim();
+        var email = document.getElementById("email").value.trim();
+        var userid = document.getElementById("userid").value.trim();
+        var pass = document.getElementById("password").value;
+        var cpass = document.getElementById("cpassword").value;
+        var ok = true;
+
+        document.getElementById("err_fname").innerHTML = fname ? "" : "First Name is required";
+        document.getElementById("err_lname").innerHTML = lname ? "" : "Last Name is required";
+        document.getElementById("err_userid").innerHTML = userid ? "" : "User ID is required";
+        document.getElementById("err_password").innerHTML = pass ? "" : "Password is required";
+
+        if (!fname || !lname || !userid || !pass) ok = false;
+
+        if (!email) {
+          document.getElementById("err_email").innerHTML = "Email is required";
+          ok = false;
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          document.getElementById("err_email").innerHTML = "Invalid email format";
+          ok = false;
+        } else {
+          document.getElementById("err_email").innerHTML = "";
+        }
+
+        if (!cpass) {
+          document.getElementById("err_cpassword").innerHTML = "Confirm Password is required";
+          ok = false;
+        } else if (pass !== cpass) {
+          document.getElementById("err_cpassword").innerHTML = "Passwords do not match";
+          ok = false;
+        } else {
+          document.getElementById("err_cpassword").innerHTML = "";
+        }
+
+        document.getElementById("result").innerHTML = ok ? "Form submitted successfully!" : "";
+        return false;
+      }
+    </script>
+
+  </body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>CSS Fonts and Selectors</title>
+    <style>
+      h1 {
+        font-family: Georgia, serif;
+        color: navy;
+        text-align: center;
+      }
+      .italic-text {
+        font-family: "Times New Roman", serif;
+        font-size: 18px;
+        font-style: italic;
+        color: darkred;
+      }
+      .mono-text {
+        font-family: "Courier New", monospace;
+        font-size: 15px;
+        font-weight: bold;
+        color: darkgreen;
+      }
+      #note {
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+        color: purple;
+      }
+    </style>
+  </head>
+  <body>
+
+    <h1>CSS Font Styles and Selectors</h1>
+    <p class="italic-text">
+      This paragraph uses the .italic-text class selector (Times New Roman, italic, darkred).
+    </p>
+    <p class="mono-text">
+      This paragraph uses the .mono-text class selector (Courier New, bold, darkgreen).
+    </p>
+    <p id="note">This paragraph uses the #note ID selector (Arial, 14px, purple).</p>
+
+  </body>
+</html>
